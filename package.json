@@ -1,0 +1,9 @@
+{
+  "name": "zarineh",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": { "dev": "node --env-file-if-exists=.env lib/dev.js", "test": "node --test" },
+  "dependencies": { "mongodb": "^6.21.0" }
+}

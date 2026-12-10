@@ -132,3 +132,7 @@ h1{margin-block:11px}.hero-description{margin-block-end:18px}
   .gift-photo{grid-row:2}
   .questions details{padding-block:14px}
 }
+#catalog-more{margin-top:22px;border:1px solid var(--line)}
+#catalog-more[hidden]{display:none}
+#catalog-status{color:var(--muted);margin-block:0 12px}
+#catalog-status:empty{display:none}

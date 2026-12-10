@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><title>مدیریت زرینه</title>
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/shop.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+<header class="header"><div class="wrap bar"><a class="brand" href="/">✧ زرینه</a><a href="/#collection">دیدن فروشگاه</a></div></header>
+<main class="wrap shop-page">
+  <h1>مدیریت زرینه</h1>
+  <p id="status" role="status"></p>
+  <form id="login" hidden>
+    <label>رمز مدیریت<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="button gold">ورود</button>
+  </form>
+  <div id="dashboard" hidden>
+    <div class="shop-actions"><button type="button" class="button gold" id="logout">خروج</button><a href="/api/store?action=catalog">خروجی JSON محصولات</a><a href="/sitemap.xml">نقشه سایت</a></div>
+    <div class="admin-grid">
+      <section>
+        <h2 id="editor-title">افزودن محصول</h2>
+        <form id="editor">
+          <label>شناسه لاتین<input name="slug" required maxlength="72" pattern="[a-z0-9]+(-[a-z0-9]+)*" dir="ltr" placeholder="gold-ring"></label>
+          <label>نام محصول<input name="title" required maxlength="120"></label>
+          <label>توضیحات<textarea name="description" rows="4" required maxlength="4000"></textarea></label>
+          <label>دسته<select name="category"><option value="ring">انگشتر</option><option value="necklace">گردنبند</option><option value="earrings">گوشواره</option><option value="bracelet">دستبند</option></select></label>
+          <label>لینک مستقیم عکس<input name="image" required type="url" dir="ltr" placeholder="https://"></label>
+          <label>قیمت به تومان<input name="priceToman" type="number" min="100" max="1000000000000" step="1" required></label>
+          <label class="check"><input name="active" type="checkbox"> نمایش در فروشگاه و خوراک محصولات</label>
+          <label class="check"><input name="available" type="checkbox"> قابل خرید</label>
+          <div class="shop-actions"><button class="button gold">ذخیره محصول</button><button type="button" id="new" class="button">فرم جدید</button></div>
+        </form>
+      </section>
+      <section><h2>محصولات</h2><ul class="shop-list" id="products"></ul><button id="more" class="button" hidden>محصولات بیشتر</button></section>
+    </div>
+    <section class="admin-orders" id="basalam-panel" hidden>
+      <h2>ارسال محصول به باسلام</h2>
+      <p>ارسال اول به صورت پیش‌نویس است. پس از بررسی مشخصات دسته در باسلام، آن را منتشر کن.</p>
+      <form id="basalam">
+        <label>شناسه لاتین محصول زرینه<input name="slug" required dir="ltr"></label>
+        <label>شناسه دسته در باسلام<input name="categoryId" required type="number" min="1"></label>
+        <label>شناسه تصویر آپلودشده در باسلام<input name="photoId" required type="number" min="1"></label>
+        <label>وزن محصول به گرم<input name="weightGrams" required type="number" min="1"></label>
+        <label>وزن بسته به گرم<input name="packageGrams" required type="number" min="1"></label>
+        <label>تعداد قابل فروش در باسلام<input name="stock" required type="number" min="0"></label>
+        <label>شناسه محصول موجود در باسلام (اختیاری)<input name="existingId" type="number" min="1"></label>
+        <button class="button gold">ارسال به باسلام</button>
+        <p id="basalam-status" role="status"></p>
+      </form>
+    </section>
+    <section class="admin-orders"><h2>۵۰ سفارش اخیر</h2><ul class="shop-list" id="orders"></ul></section>
+  </div>
+</main>
+</body></html>
