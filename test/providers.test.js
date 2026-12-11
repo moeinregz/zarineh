@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { productInput, publicProduct } from '../lib/catalog.js';
+import { origin, productInput, publicProduct } from '../lib/catalog.js';
 import { requestPayment, verifyPayment } from '../lib/gateway.js';
 import { syncBasalam } from '../lib/basalam.js';
 
@@ -57,4 +57,12 @@ test('Basalam creates a draft and patches its saved remote ID on another send', 
     ['https://openapi.basalam.com/v1/vendors/32/products', 'POST', 3790, 12500000],
     ['https://openapi.basalam.com/v1/products/74', 'PATCH', undefined, 12500000]
   ]);
+});
+
+test('Vercel uses its production or preview host and honours the explicit origin', () => {
+  const environment = { VERCEL_URL: 'preview.vercel.app', VERCEL_PROJECT_PRODUCTION_URL: 'shop.vercel.app' };
+  assert.equal(origin({ ...environment, VERCEL_ENV: 'production' }), 'https://shop.vercel.app');
+  assert.equal(origin({ ...environment, VERCEL_ENV: 'preview' }), 'https://preview.vercel.app');
+  assert.equal(origin({ ...environment, APP_ORIGIN: 'https://zarineh.example/' }), 'https://zarineh.example');
+  assert.equal(origin({}), 'http://localhost:3000');
 });
