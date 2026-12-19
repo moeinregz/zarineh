@@ -50,6 +50,10 @@ async function loadProducts(append = false) {
     list.append(row);
   }
   document.querySelector('#basalam-panel').hidden = !data.basalamConfigured;
+  document.querySelector('#basalam-form-link').hidden = !data.basalamConfigured;
+  document.querySelector('#basalam-config-status').textContent = data.basalamConfigured
+    ? 'تنظیمات سرور ثبت شده. محصول را از فرم ارسال به باسلام بفرست.'
+    : 'برای فعال شدن فرم ارسال، دسترسی باسلام و شناسه غرفه را در تنظیمات سرور وارد کن.';
   next = data.next;
   more.hidden = !next;
 }

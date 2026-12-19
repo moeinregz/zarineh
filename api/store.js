@@ -1,3 +1,4 @@
+import { catalogCsv } from '../lib/catalog-export.js';
 import { basalamConfig, syncBasalam } from '../lib/basalam.js';
 import { categories, database, escapeHtml, httpError, origin, productInput, publicProduct, slugPattern } from '../lib/catalog.js';
 import { gatewayConfig, requestPayment, validAuthority, verifyPayment } from '../lib/gateway.js';
@@ -58,6 +59,13 @@ export default async function handler(req, res) {
       return send(res, 200, { ok: true });
     }
 
+    if (action === 'catalog-export' && method === 'GET') {
+      authenticate(req);
+      const rows = await (await database()).collection('products').find({ active: true }).sort({ _id: 1 }).toArray();
+      res.setHeader('Content-Disposition', 'attachment; filename="ati-gold-catalog.csv"');
+      return send(res, 200, catalogCsv(rows), 'text/csv');
+    }
+
     if (action === 'basalam' && method === 'POST') {
       authenticate(req);
       const config = basalamConfig();
@@ -68,7 +76,7 @@ export default async function handler(req, res) {
       }
       const db = await database();
       const product = await db.collection('products').findOne({ _id: input.slug });
-      if (!product) throw httpError(404, 'ابتدا محصول را در زرینه ثبت کنید.');
+      if (!product) throw httpError(404, 'ابتدا محصول را در آتی گلد ثبت کنید.');
       return send(res, 200, await syncBasalam(db, config, product, input));
     }
 
@@ -185,9 +193,9 @@ export default async function handler(req, res) {
     return send(res, 404, { error: 'مسیر پیدا نشد.' });
   } catch (error) {
     const status = error.status || 500;
-    if (status === 500) console.error('Zarineh handler failure', action, error.name, error.code);
+    if (status === 500) console.error('Ati Gold handler failure', action, error.name, error.code);
     const message = error.status ? error.message : 'امکان انجام درخواست وجود ندارد. دوباره تلاش کنید.';
-    return isPage ? send(res, status, page('زرینه', '<h1>' + escapeHtml(message) + '</h1>'), 'text/html')
+    return isPage ? send(res, status, page('خطا', '<h1>' + escapeHtml(message) + '</h1>'), 'text/html')
       : send(res, status, { error: message });
   }
 }
