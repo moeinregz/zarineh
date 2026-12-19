@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "engines": { "node": "24.x" },
-  "scripts": { "dev": "node --env-file-if-exists=.env lib/dev.js", "test": "node --test" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env lib/dev.js",
+    "build": "node --check api/store.js",
+    "test": "node --test"
+  },
   "dependencies": { "mongodb": "^6.21.0" }
 }
